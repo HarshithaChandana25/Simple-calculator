@@ -44,19 +44,22 @@ pipeline {
 
    
 
-    stage('Docker Image Build') {
+stage('Docker Image Build') {
     steps {
         echo 'Building Docker Image...'
-        bat 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
+        bat '"C:/Users/Student-A/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
     }
 }
+
  
+
 stage('Docker Image Tag') {
     steps {
         echo 'Tagging Docker Image...'
-        bat 'docker tag %DOCKER_REPO%:%BUILD_NUMBER% %DOCKER_REPO%:latest'
+        bat '"C:/Users/Student-A/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" tag %DOCKER_REPO%:%BUILD_NUMBER% %DOCKER_REPO%:latest'
     }
 }
+
  
 
 
